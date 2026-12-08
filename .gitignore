@@ -1,6 +1,4 @@
-__pycache__/
-*.py[cod]
-*$py.class
-
-# C extensions
-*.so
+# Never commit shell history or backups
+.zsh_history
+*.bak
+*.bak.*

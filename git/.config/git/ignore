@@ -1,0 +1,96 @@
+**/.claude/settings.local.json
+
+# ─── Agent / assistant tooling ───────────────────────────────────────────
+# Local state, chat history, caches, and per-machine config.
+#
+# NOT listed on purpose — these are shared project instructions that teams
+# commit deliberately, and hiding them globally breaks collaboration:
+#   CLAUDE.md  AGENTS.md  GEMINI.md  .cursorrules  .clinerules
+#   .mcp.json  .github/copilot-instructions.md
+#
+# Several dirs below double as shareable rule stores (.cursor/rules,
+# .continue/rules, .roo/rules, .windsurf/rules, .opencode). If a project
+# should ship those, use `git add -f` or drop the line here.
+
+openspec/
+
+# Anthropic Claude Code
+.claude/
+
+# OpenAI Codex CLI
+.codex/
+
+# Google Gemini CLI
+.gemini/
+
+# Cursor
+.cursor/
+.cursorignore
+.cursorindexingignore
+
+# Windsurf / Codeium
+.windsurf/
+.codeium/
+
+# Roo Code / Kilo Code
+.roo/
+.kilocode/
+
+# Aider (chat history, input history, tags cache)
+.aider*
+
+# Continue
+.continue/
+
+# Sourcegraph Cody
+.cody/
+
+# Amazon Q Developer
+.amazonq/
+
+# JetBrains Junie
+.junie/
+
+# Augment Code
+.augment/
+
+# Qodo
+.qodo/
+
+# Goose
+.goose/
+
+# OpenHands
+.openhands/
+
+# Plandex
+.plandex/
+
+# OpenCode
+.opencode/
+
+# Crush
+.crush/
+
+# Trae
+.trae/
+
+# Tabnine
+.tabnine/
+
+# SpecStory (saved chat transcripts)
+.specstory/
+
+# Agent orchestration / skills
+.agents/
+.atl/
+skills-lock.json
+
+# ─── Editors ─────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.bak
+
+# ─── Language tooling that isn't any given project's business ────────────
+.venv/

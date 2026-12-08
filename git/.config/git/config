@@ -1,0 +1,117 @@
+# See https://git-scm.com/docs/git-config
+
+[alias]
+	co = checkout
+	br = branch
+	ci = commit
+	st = status
+[init]
+	defaultBranch = master
+[pull]
+	rebase = true 			 # Rebase (instead of merge) on pull
+[push]
+	autoSetupRemote = true   # Automatically set upstream branch on push
+[diff]
+	algorithm = histogram    # Clearer diffs on moved/edited lines
+	colorMoved = plain       # Highlight moved blocks in diffs
+	mnemonicPrefix = true    # More intuitive refs in diff output
+[commit]
+	verbose = true           # Include diff comment in commit message template
+[column]
+	ui = auto 			     # Output in columns when possible
+[branch]
+	sort = -committerdate    # Sort branches by most recent commit first
+[tag]
+	sort = -version:refname  # Sort version numbers as you would expect
+[rerere]
+	enabled = true           # Record and reuse conflict resolutions
+	autoupdate = true        # Apply stored conflict resolutions automatically
+
+# Diff and merge display (delta), moved from ~/.gitconfig
+[core]
+  pager = delta
+
+[color]
+	ui = auto
+
+[interactive]
+  diffFilter = delta --color-only
+
+[delta]
+  features = catppuccin-macchiato
+  true-color = always
+  ; keep-plus-minus-markers = true
+  navigate = true
+  light = false
+  line-numbers = true
+  ; side-by-side = true
+
+; [delta "catppuccin-macchiato"]
+;   blame-palette = "#1e2030 #24273a #363a4f #494d64 #5b6078"
+;   commit-decoration-style = "#b7bdf8" box ul
+;   dark = true
+;   file-decoration-style = "#cad3f5"
+;   file-style = "#cad3f5"
+;   hunk-header-decoration-style = "#b7bdf8" box ul
+;   hunk-header-file-style = "#cad3f5"
+;   hunk-header-line-number-style = bold "#b7bdf8"
+;   hunk-header-style = file line-number syntax
+;   line-numbers-left-style = "#5b6078"
+;   line-numbers-minus-style = bold "#ed8796"
+;   line-numbers-plus-style  = bold "#a6da95"
+;   line-numbers-right-style = "#5b6078"
+;   line-numbers-zero-style  = "#6e738d"
+;   minus-emph-style     = syntax bold "#a23f4d"
+;   minus-style          = syntax           "#5a3242"
+;   plus-emph-style      = syntax bold      "#3e7a52"
+;   plus-style           = syntax           "#314f3d"
+;   map-styles = \
+;     bold purple => syntax "#494d64", \
+;     bold blue   => syntax "#363a4f", \
+;     bold cyan   => syntax "#363a4f", \
+;     bold yellow => syntax "#494d64"
+;   syntax-theme = Catppuccin Macchiato
+;   whitespace-error-style = "#24273a" "#ed8796"
+
+[delta "catppuccin-macchiato"]
+  ; word-diff-regex = 
+  blame-palette = "#24273a #1e2030 #181926 #363a4f #494d64"
+  commit-decoration-style = "#6e738d" bold box ul
+  dark = true
+  file-modified-label = 󱇨
+  file-added-label = 
+  file-removed-label = 󱀷
+  file-renamed-label = 󰬳
+  file-decoration-style = "#6e738d"
+  file-style = "#cad3f5"
+  hunk-header-decoration-style = "#6e738d" box ul
+  hunk-header-file-style = bold
+  hunk-header-line-number-style = bold "#a5adcb"
+  hunk-header-style = file line-number syntax
+  line-numbers-left-style = "#6e738d"
+  line-numbers-minus-style = bold "#ed8796"
+  line-numbers-plus-style = bold "#a6da95"
+  line-numbers-right-style = "#6e738d"
+  line-numbers-zero-style = "#6e738d"
+  # 35% red 65% base
+  ; minus-emph-style = bold syntax "#6a485a"
+  minus-emph-style = bold syntax "#a23f4d"
+  # 20% red 80% base
+  minus-style = syntax "#4c3a4c"
+  # 35% green 65% base
+  ; plus-emph-style = bold syntax "#51655a"
+  plus-emph-style = syntax bold "#3e7a52"
+  # 20% green 80% base
+  plus-style = syntax "#3e4b4c"
+  map-styles = \
+    bold purple => syntax "#5c517c", \
+    bold blue => syntax "#47557b", \
+    bold cyan => syntax "#4a6475", \
+    bold yellow => syntax "#6a635d"
+  # Should match the name of the bat theme
+  syntax-theme = Catppuccin Macchiato
+  whitespace-error-style = "#24273a" "#ed8796"
+
+[merge]
+    conflictstyle = zdiff3
+
