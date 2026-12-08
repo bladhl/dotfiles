@@ -70,14 +70,9 @@ git config --global user.email "you@example.com"
   require("hypr.custom")
   ```
 
-- The `sysmon` bar module needs an entry in `~/.config/omarchy/shell.json`. That file is not in the
-  repo: Omarchy rewrites it atomically, which would replace the symlink. Add the entry once per machine:
-
-  ```bash
-  f=~/.config/omarchy/shell.json
-  jq '.bar.layout.left += [{"id": "sysmon", "type": "qml"}]' "$f" > "$f.new" && mv "$f.new" "$f"
-  ```
-
+- `~/.config/omarchy/shell.json` (bar layout, bar background, dock) is in the package. Changes made
+  with `omarchy bar ...` or the shell's settings are written through the symlink into the repo
+  (checked on 8 December 2026).
 - `sysmon` reads the CPU temperature from the AMD `k10temp` driver. On Intel, change it to `coretemp`.
 
 ## Day to day
