@@ -33,6 +33,13 @@ chsh -s /usr/bin/zsh
   `git checkout .` then puts the repo's version back. Check `git diff` before it if you want to keep
   something from the machine.
 - Stow does not install programs. zinit and LazyVim download their own plugins on first start.
+- The `zsh` package brings the active prompt theme. To switch themes, install
+  [df-p10k-themes](https://github.com/bladhl/df-p10k-themes) too:
+
+  ```bash
+  git clone https://github.com/bladhl/df-p10k-themes ~/.local/src/df-p10k-themes
+  make -C ~/.local/src/df-p10k-themes install
+  ```
 - Remove a package with `stow -D <package>`.
 
 ## Per-machine files
@@ -74,6 +81,23 @@ git config --global user.email "you@example.com"
   with `omarchy bar ...` or the shell's settings are written through the symlink into the repo
   (checked on 8 December 2026).
 - `sysmon` reads the CPU temperature from the AMD `k10temp` driver. On Intel, change it to `coretemp`.
+
+## Work user
+
+A work user's copy is read-only: nothing is committed or pushed from it. Change things from the
+personal user, push, then update the work user. Block pushes in its copy once:
+
+```bash
+cd ~/dotfiles && git remote set-url --push origin no-push
+```
+
+To update it:
+
+```bash
+cd ~/dotfiles && git pull
+```
+
+A new package or file also needs `stow --adopt <package>` and `git checkout .` after the pull.
 
 ## Day to day
 
